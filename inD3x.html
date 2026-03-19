@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Dev Masterclass</title>
+  <style>
+    :root {
+      --primary: #082156b9;
+      --dark: #070f1c;
+      --light: #f8fafc;
+      --text: #334155;
+      --accent: #d33b27;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 10px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 30px rgba(0,0,0,0.15);
+      --radius: 10px;
+      --transition: 0.3s ease;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: var(--dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo { color: var(--white); font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { color: #cbd5e1; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color var(--transition); }
+    nav ul a:hover { color: var(--white); }
+    .hero {
+      min-height: 90vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 4rem 2rem; background-color: var(--dark); color: var(--white); gap: 1.5rem;
+    }
+    .hero-tag {
+      background-color: var(--accent); color: var(--dark);
+      padding: 0.4rem 1.2rem; border-radius: 50px;
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; line-height: 1.2; max-width: 700px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.15rem; opacity: 0.85; max-width: 550px; }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-block; padding: 0.8rem 2rem; border-radius: 6px;
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      border: 2px solid transparent; cursor: pointer; transition: all var(--transition);
+    }
+    .btn-primary { background-color: var(--accent); color: var(--dark); }
+    .btn-primary:hover { background-color: transparent; border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+    .btn-secondary { background-color: transparent; border-color: rgba(255,255,255,0.4); color: var(--white); }
+    .btn-secondary:hover { background-color: var(--white); color: var(--dark); transform: translateY(-3px); }
+    section { padding: 5rem 2rem; }
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-label {
+      display: inline-block; background-color: #e0e7ff; color: var(--primary);
+      padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.8rem;
+      font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .section-header h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--dark); margin-bottom: 1rem; }
+    .section-header p { color: #64748b; max-width: 500px; margin: 0 auto; }
+    .about { background-color: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 0 auto; align-items: center; }
+    .about-text h3 { font-size: 1.8rem; color: var(--dark); margin-bottom: 1rem; }
+    .about-text p { color: var(--text); margin-bottom: 1.5rem; line-height: 1.8; }
+    .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+    .stat-box { background-color: var(--light); padding: 1.2rem; border-radius: var(--radius); text-align: center; border-left: 4px solid var(--primary); }
+    .stat-box strong { display: block; font-size: 1.8rem; color: var(--primary); }
+    .stat-box span { font-size: 0.85rem; color: #64748b; }
+    .about-image-side { position: relative; }
+    .image-placeholder {
+      width: 100%; aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--primary), #1d4ed8);
+      border-radius: var(--radius); display: flex; align-items: center;
+      justify-content: center; color: white; font-size: 1.1rem; font-weight: 500; text-align: center; padding: 2rem;
+    }
+    .floating-badge {
+      position: absolute; bottom: -1rem; right: -1rem;
+      background: var(--accent); color: var(--dark);
+      padding: 0.8rem 1.2rem; border-radius: var(--radius); font-weight: 700; font-size: 0.9rem; box-shadow: var(--shadow-lg);
+    }
+    .skills { background-color: var(--light); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+    .skill-card {
+      background: var(--white); padding: 2rem; border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); border-top: 3px solid var(--primary);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .skill-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .skill-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .skill-card h3 { font-size: 1.2rem; color: var(--dark); margin-bottom: 0.5rem; }
+    .skill-card p { color: #64748b; font-size: 0.95rem; line-height: 1.6; }
+    .skill-level { margin-top: 1.2rem; height: 6px; background-color: #e2e8f0; border-radius: 50px; overflow: hidden; }
+    .skill-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 50px; }
+    .projects { background-color: var(--white); }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+    .project-card {
+      background: var(--white); border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .project-header { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .project-body { padding: 1.5rem; }
+    .project-body h3 { font-size: 1.1rem; color: var(--dark); margin-bottom: 0.5rem; }
+    .project-body p { color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.2rem; }
+    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tag { background-color: #eff6ff; color: var(--primary); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.78rem; font-weight: 600; }
+    .contact { background-color: var(--light); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; max-width: 1000px; margin: 0 auto; }
+    .contact-info h3 { font-size: 1.4rem; color: var(--dark); margin-bottom: 1rem; }
+    .contact-info p { color: var(--text); line-height: 1.8; margin-bottom: 2rem; }
+    .contact-detail { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; color: var(--text); font-size: 0.95rem; }
+    .contact-detail span:first-child {
+      width: 40px; height: 40px; background-color: var(--primary); color: white;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+    .form-group input, .form-group textarea, .form-group select {
+      padding: 0.8rem 1rem; border: 2px solid #e2e8f0; border-radius: 6px;
+      font-size: 1rem; font-family: inherit; color: var(--text); background-color: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition); outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .form-group textarea { height: 150px; resize: vertical; }
+    .form-group select { cursor: pointer; }
+    .form-submit { display: flex; justify-content: flex-end; }
+    .checkbox-group { display: flex; align-items: flex-start; gap: 0.75rem; }
+    .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; cursor: pointer; accent-color: var(--primary); }
+    .checkbox-group label { font-size: 0.9rem; color: var(--text); cursor: pointer; }
+    .notification {
+      display: none; background-color: #d1fae5; border: 1px solid #6ee7b7;
+      border-left: 4px solid #10b981; color: #065f46;
+      padding: 1rem 1.5rem; border-radius: 6px; font-weight: 500; margin-top: 1rem;
+    }
+    .notification.error { background-color: #fee2e2; border-color: #fca5a5; border-left-color: #ef4444; color: #991b1b; }
+    .js-demo { background-color: var(--dark); color: var(--white); }
+    .js-demo .section-header h2 { color: var(--white); }
+    .js-demo .section-header p { color: #94a3b8; }
+    .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+    .demo-card { background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); padding: 2rem; text-align: center; }
+    .demo-card h3 { margin-bottom: 1rem; font-size: 1.1rem; color: var(--accent); }
+    .demo-card p { font-size: 0.9rem; color: #94a3b8; margin-bottom: 1.5rem; line-height: 1.6; }
+    #colorBox { width: 100%; height: 80px; background-color: #2563eb; border-radius: 8px; margin-bottom: 1rem; transition: background-color 0.5s; }
+    #counterDisplay { font-size: 3rem; font-weight: 800; color: var(--accent); display: block; margin-bottom: 1rem; line-height: 1; }
+    .counter-buttons { display: flex; gap: 0.5rem; justify-content: center; }
+    .counter-buttons button { width: 44px; height: 44px; border: none; border-radius: 50%; font-size: 1.3rem; font-weight: 700; cursor: pointer; transition: transform 0.15s, opacity 0.15s; }
+    .counter-buttons button:hover { transform: scale(1.1); opacity: 0.85; }
+    #typingOutput {
+      min-height: 60px; background-color: rgba(0,0,0,0.3); border-radius: 6px;
+      padding: 0.8rem; font-size: 1rem; color: var(--accent);
+      font-family: 'Courier New', monospace; margin-bottom: 1rem; text-align: left; word-break: break-word;
+    }
+    #typingOutput::after { content: "|"; animation: blink 1s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    footer { background-color: var(--dark); color: #94a3b8; text-align: center; padding: 2rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+    }
+    @media (max-width: 480px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">WebDev</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#js-demo">JavaScript</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-tag">Web Development Course</div>
+    <h1>Learn to Build <span>Real Websites</span></h1>
+    <p>Master HTML, CSS, and JavaScript from scratch. Build projects you are proud of and understand every line of code you write.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="section-header">
+      <span class="section-label">About Me</span>
+      <h2>Hi, I am a Web Developer</h2>
+      <p>I build websites and web applications from the ground up.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>My Story</h3>
+        <p>I started learning web development because I wanted to create things that people could actually use. HTML gave me structure, CSS gave me beauty, and JavaScript gave my pages a brain.</p>
+        <p>Every website you see is built from these three technologies. Master them and you can build anything on the web.</p>
+        <div class="about-stats">
+          <div class="stat-box"><strong>3</strong><span>Languages</span></div>
+          <div class="stat-box"><strong>10+</strong><span>Projects</span></div>
+          <div class="stat-box"><strong>100%</strong><span>Passion</span></div>
+        </div>
+      </div>
+      <div class="about-image-side">
+        <div class="image-placeholder">
+          <img src="img/Snapchat-816272440.jpg" alt="Your Name" />
+        </div>
+        <div class="floating-badge">Available for Work &#10003;</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="section-header">
+      <span class="section-label">What I Know</span>
+      <h2>My Skills</h2>
+      <p>The three core technologies every web developer must master.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">&#127760;</div>
+        <h3>HTML</h3>
+        <p>HTML is the skeleton of every webpage. It defines the structure — headings, paragraphs, images, links, and forms.</p>
+        <div class="skill-level"><div class="skill-bar" style="width:90%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">&#127912;</div>
+        <h3>CSS</h3>
+        <p>CSS is the skin and clothing. It controls colours, fonts, layout, spacing, animations — everything visual.</p>
+        <div class="skill-level"><div class="skill-bar" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">&#9889;</div>
+        <h3>JavaScript</h3>
+        <p>JavaScript is the brain. It makes pages interactive — responding to clicks, validating forms, updating content dynamically.</p>
+        <div class="skill-level"><div class="skill-bar" style="width:70%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="section-header">
+      <span class="section-label">My Work</span>
+      <h2>Projects</h2>
+      <p>Things I have built while learning web development.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-header" style="background-color:#dbeafe;">&#127760;</div>
+        <div class="project-body">
+          <h3>Personal Portfolio</h3>
+          <p>A responsive one-page portfolio website built with HTML and CSS. Includes a nav bar, hero, skills section, and contact form.</p>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header" style="background-color:#fef9c3;">&#129346;</div>
+        <div class="project-body">
+          <h3>Calculator App</h3>
+          <p>A working calculator that handles addition, subtraction, multiplication, and division. Built with JavaScript DOM manipulation.</p>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header" style="background-color:#dcfce7;">&#128221;</div>
+        <div class="project-body">
+          <h3>Quiz App</h3>
+          <p>An interactive 10-question quiz with a live score counter and a results screen. Uses JavaScript arrays and event listeners.</p>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="js-demo" id="js-demo">
+    <div class="section-header">
+      <span class="section-label">JavaScript</span>
+      <h2>What JavaScript Does</h2>
+      <p>JavaScript makes pages respond to the user. Try these live demos.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <h3>Colour Changer</h3>
+        <p>Click the button. JavaScript picks a random colour and changes the box instantly without reloading the page.</p>
+        <div id="colorBox"></div>
+        <button class="btn btn-primary" onclick="changeColor()">Change Colour</button>
+      </div>
+      <div class="demo-card">
+        <h3>Counter</h3>
+        <p>JavaScript stores a number in a variable and updates the page when you click. Variables hold data that can change.</p>
+        <span id="counterDisplay">0</span>
+        <div class="counter-buttons">
+          <button style="background:#ef4444;color:white;" onclick="updateCounter(-1)">&#8722;</button>
+          <button style="background:#6b7280;color:white;" onclick="resetCounter()">&#8635;</button>
+          <button style="background:#22c55e;color:white;" onclick="updateCounter(1)">+</button>
+        </div>
+      </div>
+      <div class="demo-card">
+        <h3>Typing Effect</h3>
+        <p>JavaScript uses a loop and a timer to add one character at a time, creating the illusion of typing.</p>
+        <div id="typingOutput"></div>
+        <button class="btn btn-primary" onclick="startTyping()">Start Typing</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-header">
+      <span class="section-label">Say Hello</span>
+      <h2>Get In Touch</h2>
+      <p>Interested in working together? Fill in the form below.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Details</h3>
+        <p>The form on the right demonstrates every common HTML form input type. In a real project, a backend server would receive and process this data.</p>
+        <div class="contact-detail"><span>&#128231;</span><span>hello@example.com</span></div>
+        <div class="contact-detail"><span>&#128205;</span><span>Nairobi, Kenya</span></div>
+        <div class="contact-detail"><span>&#128336;</span><span>Mon - Fri, 9am - 5pm</span></div>
+      </div>
+      <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Jane" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Doe" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+254 700 000 000" />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject *</label>
+          <select id="subject" name="subject" required>
+            <option value="">-- Select a subject --</option>
+            <option value="hire">I want to hire you</option>
+            <option value="collab">I want to collaborate</option>
+            <option value="question">I have a question</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="agree" name="agree" required />
+          <label for="agree">I agree to be contacted about my enquiry.</label>
+        </div>
+        <div class="form-group">
+          <label>Preferred contact method:</label>
+          <div style="display:flex;gap:1.5rem;margin-top:0.5rem;">
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="radio" name="contactMethod" value="email" checked /> Email
+            </label>
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="radio" name="contactMethod" value="phone" /> Phone
+            </label>
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="radio" name="contactMethod" value="either" /> Either
+            </label>
+          </div>
+        </div>
+        <div class="notification" id="formNotification"></div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary">Send Message &#8594;</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Web Dev Course &mdash; Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <script>
+    let counter = 0;
+    const colors = ['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#06b6d4'];
+    let typingInterval = null;
+
+    function changeColor() {
+      let randomIndex = Math.floor(Math.random() * colors.length);
+      document.getElementById('colorBox').style.backgroundColor = colors[randomIndex];
+    }
+
+    function updateCounter(amount) {
+      counter += amount;
+      let display = document.getElementById('counterDisplay');
+      display.textContent = counter;
+      display.style.color = counter > 0 ? '#22c55e' : counter < 0 ? '#ef4444' : '#f59e0b';
+    }
+
+    function resetCounter() {
+      counter = 0;
+      let display = document.getElementById('counterDisplay');
+      display.textContent = 0;
+      display.style.color = '#f59e0b';
+    }
+
+    function startTyping() {
+      const text = "JavaScript can create, modify, and delete any HTML element on the page in real time without reloading!";
+      let output = document.getElementById('typingOutput');
+      output.textContent = '';
+      let i = 0;
+      if (typingInterval) clearInterval(typingInterval);
+      typingInterval = setInterval(function() {
+        if (i < text.length) { output.textContent += text[i]; i++; }
+        else clearInterval(typingInterval);
+      }, 50);
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      let firstName = document.getElementById('firstName').value;
+      let email = document.getElementById('email').value;
+      let message = document.getElementById('message').value;
+      let notification = document.getElementById('formNotification');
+      if (!firstName.trim() || !email.trim() || !message.trim()) {
+        notification.textContent = 'Please fill in all required fields.';
+        notification.className = 'notification error';
+        notification.style.display = 'block';
+        return;
+      }
+      notification.textContent = 'Message sent! Thank you, ' + firstName + '. We will be in touch at ' + email + '.';
+      notification.className = 'notification';
+      notification.style.display = 'block';
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+
+</body>
+</html>

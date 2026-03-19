@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    
+<form action="SUBMIT" method="post">
+    First name*<br/>
+    <input type='text' name='First Name' placeholder="Enter your First name" required/>
+     Last name*
+     <input type='text' name='Last Name' placeholder="Enter your Last name" required/>
+    <br/>
+    <br/>
+    Email*
+    <br/>
+    <input type='email' name='email' placeholder="Enter your email" required/> 
+    <br/>
+     Phone number*
+     <br/>
+     <br/>
+     <input type="tel" name="phone" placeholder="+254000000000" required/>
+    <br/>
+    <br/>
+    <label type='Subject'>Subject</label>
+    <select id="subject" name="subject">
+        <option value="">Select a subject</option>
+        <option value="General">General enquiry</option>
+        <option value="billing">Billing</option>
+        <option value="support">Technical support</option>
+      </select>
+        <br/>
+        <br/>
+        <label for="messages">Messages</label>
+        <textarea id="message" name="message" rows="10" cols="60" placeholder="Tell me  about your project..."></textarea>
+        <br/>
+        <br/>
+        <input type="checkbox" name="terms" value=" agreed" required/> I agree to be contacted about my enquiry 
+        <br/>
+        <h4>Preferred contact method:</h4>
+        <input type="radio" name="contact" value="email"/> Email
+        <input type="radio" name="contact" value="phone"/> Phone
+        <input type="radio" name="contact" value="either"/> Either
+        <br/>
+        <br/>
+        <input type="submit" value="Send message"/>
+</form>
+</body>
+</html>
